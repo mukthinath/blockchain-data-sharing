@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataRegistry DApp</title>
+    <!-- Import Ethers.js v6 via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.11.1/ethers.umd.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #status {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+<body>
+
+    <div class="card">
+        <h2>DataRegistry Interface</h2>
+        <p><strong>Contract Address:</strong> 0x5FbDB2315678afecb367f032d93F642f64180aa3</p>
+        
+        <button id="connectWalletBtn">Connect Wallet</button>
+        <p id="status">Status: Disconnected</p>
+        
+        <!-- You will add inputs and buttons here later to interact with your specific functions -->
+    </div>
+
+    <script>
+        // 1. Define Contract Address and ABI
+        const contractAddress = "0x5FbDB2315678afecb367f032d93F642f64180aa3";
+        
+        // PASTE YOUR ABI ARRAY HERE
+        const contractABI = [
+            /* e.g., { "inputs": [], "name": "getData", "outputs": [...], "stateMutability": "view", "type": "function" } */
+        ];
+
+        let provider;
+        let signer;
+        let dataRegistryContract;
+
+        // 2. Connect Wallet Logic
+        document.getElementById('connectWalletBtn').addEventListener('click', async () => {
+            // Check if MetaMask (or another Web3 wallet) is installed
+            if (window.ethereum) {
+                try {
+                    // Initialize the Ethers provider
+                    provider = new ethers.BrowserProvider(window.ethereum);
+                    
+                    // Request account access
+                    await provider.send("eth_requestAccounts", []);
+                    
+                    // Get the signer (the connected account)
+                    signer = await provider.getSigner();
+                    const address = await signer.getAddress();
+                    
+                    // Initialize the contract instance
+                    dataRegistryContract = new ethers.Contract(contractAddress, contractABI, signer);
+                    
+                    // Update UI
+                    document.getElementById('status').innerText = `Status: Connected (${address.substring(0, 6)}...${address.substring(38)})`;
+                    document.getElementById('connectWalletBtn').innerText = "Wallet Connected";
+                    document.getElementById('connectWalletBtn').disabled = true;
+
+                } catch (error) {
+                    console.error("Connection failed", error);
+                    document.getElementById('status').innerText = "Status: Connection rejected or failed.";
+                }
+            } else {
+                alert("Please install MetaMask to use this Web3 Application.");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Hardhat & Solidity artifacts
+artifacts/
+cache/
+typechain/
+typechain-types/
+
+# Environment variables & Sensitive keys (NEVER push these!)
+.env
+.env.local
+
+# Editor files
+.vscode/
+.DS_Store
