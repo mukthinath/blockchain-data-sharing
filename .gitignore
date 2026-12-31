@@ -12,6 +12,15 @@ typechain-types/
 .env
 .env.local
 
+# Local runtime uploads, metadata & logs (privacy protection)
+backend/uploads/
+backend/documents.json
+backend/access-history.json
+
+# Local backup & temp files
+_backup_before_fix/
+*.pptx
+
 # Editor files
 .vscode/
 .DS_Store
